@@ -1,65 +1,96 @@
-# 🌍 Global Climate Events and Economic Impact (2020–2025)
 
-## 📖 Project Overview
-This project analyzes the relationship between **global climate events** and their **economic impacts** from 2020 to 2025.  
-The goal is to identify patterns, correlations, and trends between environmental changes and global economic data.
+ # Global Climate Events and Economic Impacts (2020–2025)
+📘 Project Overview
 
----
+This project analyzes global climate events between 2020 and 2025 and their corresponding economic impacts.
+The goal is to predict the economic loss caused by different types of climate events using various machine learning models.
 
-## 🧠 Objectives
-- Study climate event trends (temperature, CO₂, natural disasters, etc.)
-- Analyze GDP and other economic indicators
-- Build simple **regression models** to predict economic impact
-- Visualize climate and economy relationships
+The dataset contains information such as event type, year, region, affected population, and economic loss (in million USD).
 
----
+🎯 Objective
 
-## 🧰 Tools & Technologies
-- Python 🐍  
-- Pandas, NumPy  
-- Matplotlib, Seaborn  
-- Scikit-learn  
-- Jupyter Notebook
+To explore how climate events affect the global economy.
 
----
+To develop a predictive model that estimates the economic impact of future events.
 
-## 📊 Dataset
-Dataset used:  
-[global_climate_events_economic_impact_2020_2025.csv](https://raw.githubusercontent.com/PraveenPK-arch/-global-climate-events-and-economic-impacts/refs/heads/main/global_climate_events_economic_impact_2020_2025.csv)
+To compare different regression algorithms and identify the most accurate one.
 
-The dataset includes:
-- Yearly global climate indicators  
-- CO₂ emissions, temperature changes, and disaster frequency  
-- Corresponding economic metrics (GDP, inflation, etc.)
+📊 Dataset Details
 
----
+Source: GitHub Raw CSV Link
 
-## ⚙️ How to Run
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/YourUsername/global-climate-events-economic-impact.git
-   ```
-2. Open the Jupyter Notebook:
-   ```bash
-   jupyter notebook Global_Climate_Events_and_Economic_Impact.ipynb
-   ```
-3. Run the cells sequentially to see analysis and visualizations.
+Columns Used:
 
----
+Year – Year of occurrence
 
-## 📈 Results
-- Found strong correlation between CO₂ levels and GDP fluctuations  
-- Regression models show moderate accuracy in predicting economic impacts  
-- Visualizations highlight key event years (e.g., 2021–2023 climate anomalies)
+Event_Type – Type of climate event (Flood, Drought, Storm, etc.)
 
----
+Region – Geographic region affected
 
-## 👨‍💻 Author
-**Praveen Kumar**  
-📧 your-email@example.com  
-📅 *Project Duration: 2020–2025 Data Analysis*
+Deaths – Number of deaths
 
----
+Injuries – Number of people injured
 
-## 🪪 License
-This project is open-source and free to use for educational purposes.
+Economic_Loss – Estimated loss in million USD
+
+Target Variable:
+Economic_Loss
+
+🔍 Exploratory Data Analysis (EDA)
+🔹 Univariate Analysis
+
+Distribution of Economic_Loss showed right skewness (2.12), indicating a few extreme high-loss events.
+
+Frequent events: Floods and Storms were most common.
+
+🔹 Bivariate Analysis
+
+Scatter plot between Economic_Loss and Deaths showed a moderate positive relationship.
+
+Box plot showed that Storms caused higher median losses compared to other events.
+
+🔹 Correlation Heatmap
+
+Strong correlation between Deaths and Economic_Loss, suggesting fatalities impact total loss.
+
+🧠 Machine Learning Models Used
+S.No	Model	Description
+1	Linear Regression (Ridge)	Simple and interpretable baseline model
+2	Decision Tree Regressor	Captures non-linear relationships
+3	Random Forest Regressor	Ensemble model providing high accuracy
+⚙️ Model Evaluation using GridSearchCV
+
+Each model was tuned using GridSearchCV for optimal hyperparameters.
+The performance was evaluated using  R² Score.
+
+Model	Best Parameters		R² ↑
+Ridge Regression	α=1, fit_intercept=True		0.31
+Decision Tree Regressor	max_depth=15, min_samples_split=5, min_samples_leaf=2	0.29
+Random Forest Regressor	n_estimators=200, max_depth=15, min_samples_split=5, min_samples_leaf=2, max_features='sqrt'	0.36
+🏁 Conclusion
+
+The Random Forest Regressor performed the best, achieving:
+
+✅ Highest R² (0.36)
+
+It accurately predicts economic losses caused by climate events.
+
+The model can be further improved by including additional environmental or socioeconomic features.
+
+🧾 Tech Stack
+
+Language: Python
+
+Libraries Used:
+
+pandas, numpy, matplotlib, seaborn
+
+scikit-learn (for model building and GridSearchCV)
+
+Environment: Jupyter Notebook / Google Colab
+
+ 👨‍💻 Author
+
+Praveen Kumar
+📧 Contact: rpk832013@gmail.com
+📅 Project Duration: 2020–2025 Data Analysis
